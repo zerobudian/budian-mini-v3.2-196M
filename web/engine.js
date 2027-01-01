@@ -23,32 +23,27 @@ function encode(s){
 }
 function decode(ids){return dec.decode(Uint8Array.from(ids.filter(i=>i>=64).map(i=>V[i]).join(''),c=>rev[c])).replace(/�$/,'')}
 let W={},simd,multiply,backend
-let weightBits=8
 function load(buf){
  let v=new DataView(buf)
- const magic=v.getUint32(0,true)
- weightBits=magic===0x344d3332?4:8
- if(weightBits!==4&&magic!==0x424d3332&&magic!==0x32334d42)throw Error('需要 v3.2 的 sft-int4.bdm')
+ if(![0x424d3332,0x32334d42].includes(v.getUint32(0)))throw Error('需要 v3.2 的 sft-int8.bdm')
  const [size,dict]=JSON.parse(dec.decode(new Uint8Array(buf,8,v.getUint32(4,true))))
  if(size!==buf.byteLength)throw Error('模型文件不完整')
  try{
-  simd=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(weightBits===4?"AGFzbQEAAAABBwFgA39/fwADAgEABQQBAKgQBwwCA21lbQIAAm12AAAKzgEBywEDA3sCfwF7QYDAACEHA0BBACEG/QwAAAAAAAAAAAAAAAAAAAAAIQgDQCAA/V0DACEDIANBBP1rQQT9bCEEIANBBP1sIQUgBCAF/Q0AEAERAhIDEwQUBRUGFgcXIQMgCCAD/YcBIAb9AAQA/boB/a4BIQggCCAD/YgBIAb9AAQQ/boB/a4BIQggAEEIaiEAIAZBIGohBiAGIAFJDQALIAcgCP0bACAI/RsBaiAI/RsCIAj9GwNqajYCACAHQQRqIQcgAkEBayICDQALCw==":"AGFzbQEAAAABBwFgA39/fwADAgEABQQBAJAcBwwCA21lbQIAAm12AAAKhAEBgQECAn8Be0GAwAAhBANAQQAhA/0MAAAAAAAAAAAAAAAAAAAAACEFA0AgBSAA/QEDACAD/QAEAP26Af2uASEFIABBCGohACADQRBqIQMgAyABSQ0ACyAEIAX9GwAgBf0bAWogBf0bAiAF/RsDamo2AgAgBEEEaiEEIAJBAWsiAg0ACws="),c=>c.charCodeAt(0)))).exports
+  simd=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob("AGFzbQEAAAABBwFgA39/fwADAgEABQQBAJAcBwwCA21lbQIAAm12AAAKhAEBgQECAn8Be0GAwAAhBANAQQAhA/0MAAAAAAAAAAAAAAAAAAAAACEFA0AgBSAA/QEDACAD/QAEAP26Af2uASEFIABBCGohACADQRBqIQMgAyABSQ0ACyAEIAX9GwAgBf0bAWogBf0bAiAF/RsDamo2AgAgBEEEaiEEIAJBAWsiAg0ACws="),c=>c.charCodeAt(0)))).exports
   new Uint8Array(simd.mem.buffer,196608,buf.byteLength).set(new Uint8Array(buf))
   buf=simd.mem.buffer
  }catch{simd=null}
  for(let [key,[off,shape,q]] of Object.entries(dict)){
   if(simd)off+=196608
   const len=shape.reduce((a,b)=>a*b,1)
-  W[key]=q?new Int8Array(buf,off+shape[0]*4,weightBits===4?len/2:len):new F(buf,off,len)
-  if(q)W[key].four=weightBits===4
+  W[key]=q?new Int8Array(buf,off+shape[0]*4,len):new F(buf,off,len)
   if(q)W[key].scale=new F(buf,off,shape[0])
  }
- if(W['emb.weight'].length!==(weightBits===4?384:768)*40960||W['P.head.1.bias'].length!==18)throw Error('模型规格不匹配')
+ if(W['emb.weight'].length!==40960*768||W['P.head.1.bias'].length!==18)throw Error('模型规格不匹配')
 }
-function nibble(w,j){return (w[j>>1]<<((j&1)?24:28))>>28}
 function mm(name,x,bias){
- let w=W[name],b=W[bias],s=w.scale,n=x.length,y=new F(w.length*(w.four?2:1)/n)
- if(s&&simd&&n%16===0&&n<=2048){
+ let w=W[name],b=W[bias],s=w.scale,n=x.length,y=new F(w.length/n)
+ if(s&&simd&&n%8===0&&n<=2048){
   let peak=1e-15
   for(let k=0;k<n;k++)peak=Math.max(peak,Math.abs(x[k]))
   const factor=peak/8000,input=new Int16Array(simd.mem.buffer,0,n),out=new Int32Array(simd.mem.buffer,8192,y.length)
@@ -59,7 +54,7 @@ function mm(name,x,bias){
  }
  for(let i=0,j=0;i<y.length;i++){
   let a=0
-  for(let k=0;k<n;k++,j++)a+=x[k]*(w.four?nibble(w,j):w[j])
+  for(let k=0;k<n;k++,j++)a+=x[k]*w[j]
   y[i]=a*(s?s[i]:1)+(b?b[i]:0)
  }
  return y
@@ -172,7 +167,7 @@ async function vision(src){
 function runner(loops){
  let kv=Array.from({length:40},()=>[])
  const step=async (id,record)=>{
-  let e=W['emb.weight'],x=id instanceof F?id.slice():e.four?F.from({length:768},(_,i)=>nibble(e,id*768+i)*e.scale[id]):F.from(e.subarray(id*768,id*768+768),t=>t*e.scale[id])
+  let e=W['emb.weight'],x=id instanceof F?id.slice():F.from(e.subarray(id*768,id*768+768),t=>t*e.scale[id])
   for(let i=0;i<18;i++)await block(x,i,kv[i])
   let base=x.slice(),total=new F(768),rem=1
   for(let j=0;j<loops;j++){
@@ -223,10 +218,10 @@ function sample(a,ids,o,thinking=false){
  for(let j=0;j<prob.length;j++)if((z-=prob[j])<=0)return best[j]
  return best[0]
 }
-const expected='c3e368b351d8075393d377f07cf11de4dc61b482d422ca14ae652a777fcfc1c7'
+const expected='3f5dc577fac78a93c91ad09f042875ece0ea31c872c5deb3f8120cff7b736ab5'
 async function getWeights(){
- const base='https://raw.githubusercontent.com/zerobudian/budian-mini-v3.2-196M/116c7eadf58f584dde315ed5c6b8668d44290ce7/part-'
- const all=new Uint8Array(136570380),chunk=8388608
+ const base='https://raw.githubusercontent.com/zerobudian/budian-mini-v3.2-196M/31decfd08efaff2dba358670230a802bd5cd54d2/part-'
+ const all=new Uint8Array(234751500),chunk=8388608
  let store,index=0,done=0
  try{store=await caches.open('budian-'+expected)}catch{}
  async function next(){
@@ -242,13 +237,13 @@ async function getWeights(){
       data=await res.arrayBuffer()
       if(data.byteLength!==size)throw Error()
       break
-     }catch{if(j===2)throw Error('GitHub 下载失败，请刷新重试或在设置导入 sft-int4.bdm')}
+     }catch{if(j===2)throw Error('GitHub 下载失败，请刷新重试或在设置导入 sft-int8.bdm')}
     }
     try{await store?.put(url,new Response(data))}catch{}
    }
    all.set(new Uint8Array(data),i*chunk)
    done+=size
-   postMessage({progress:'加载 INT4 · '+Math.floor(done*100/all.length)+'%'})
+   postMessage({progress:'加载 INT8 · '+Math.floor(done*100/all.length)+'%'})
   }
  }
  await Promise.all([next(),next(),next()])
@@ -267,13 +262,13 @@ onmessage=async({data:d})=>{
   if(d.file){
    saved=null
    let f=d.file
-   if(f.url){let res=await fetch(f.url);if(!res.ok)throw Error('请在设置中选择 sft-int4.bdm');f=res}
+   if(f.url){let res=await fetch(f.url);if(!res.ok)throw Error('请在设置中选择 sft-int8.bdm');f=res}
    load(f.github?await getWeights():await f.arrayBuffer())
    multiply=await accelerate(d.mode||'auto',W,linear,(label,why)=>{
     backend=label==='CPU'&&simd?'CPU · WASM SIMD':label
     postMessage({backend,why})
    })
-   postMessage({bits:weightBits});return
+   postMessage({bits:8});return
   }
   let o=d.opt,msg=d.messages,last=msg.at(-1),loops=Math.min(o.loops,{'低':1,'自动':2,'高':3}[last.level]||2)
   kvMode=o.kv==='bf16'?'bf16':'int8'

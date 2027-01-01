@@ -2,7 +2,7 @@
 async function accelerate(mode,W,cpu,report){
  const head='emb',weights=n=>{
   const q=W[n+'.weight'],s=q.scale
-  return {q,s,rows:s.length,four:q.four,cols:q.length*(q.four?2:1)/s.length}
+  return {q,s,rows:s.length,cols:q.length/s.length}
  }
  const x=Float32Array.from({length:768},(_,i)=>Math.sin(i)*.1)
  const timed=async fn=>{
@@ -32,7 +32,7 @@ async function accelerate(mode,W,cpu,report){
     for(var i=lane;i<cols;i+=64u){
      let j=row*cols+i;
      let b=q[j/${32/bits}u]>>((j%${32/bits}u)*${bits}u);
-     let v=${bits===4?'bitcast<i32>(b<<28u)>>28u':'bitcast<i32>(b<<24u)>>24u'};
+     let v=${bits===4?'i32(b&15u)-8':'bitcast<i32>(b<<24u)>>24u'};
      sum+=f32(v)*x[i]*scales[row];
     }
     partial[lane]=sum;
@@ -69,7 +69,6 @@ async function accelerate(mode,W,cpu,report){
   }}
  }
  async function npu(){
-  if(weights(head).four)throw Error('此 WebNN 路径不支持压缩 INT4')
   if(!navigator.ml||!self.MLGraphBuilder)throw Error('此浏览器没有开放 WebNN')
   let requested=false
   const ctx=await navigator.ml.createContext({get deviceType(){requested=true;return 'npu'}})
@@ -95,7 +94,7 @@ async function accelerate(mode,W,cpu,report){
   const {q,s,rows,cols}=weights(name)
   return Float32Array.from({length:rows},(_,i)=>{
    let a=0
-   for(let j=0;j<cols;j++)a+=v[j]*(q.four?(q[(i*cols+j)>>1]<<((j&1)?24:28))>>28:q[i*cols+j])
+   for(let j=0;j<cols;j++)a+=v[j]*q[i*cols+j]
    return a*s[i]
   })
  }

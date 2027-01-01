@@ -186,7 +186,7 @@ $('#level').onclick=()=>popup($('#level'),['自动','低','高'].map(v=>['思考
 $('#send').onclick=()=>{
  if(busy)return stopGeneration()
 
- if(!ready){notice($('#state').textContent==='正在加载模型…'?'模型加载中，请稍后发送':'请在侧栏的设置中导入 sft-int4.bdm');return}
+ if(!ready){notice($('#state').textContent==='正在加载模型…'?'模型加载中，请稍后发送':'请在侧栏的设置中导入 sft-int8.bdm');return}
  const text=box.value.trim()
  if(pending||(!text&&!images.length))return
  if(!current){
@@ -307,7 +307,10 @@ function mount(file){
    return
   }
   if(data.bits){
-   if(file.github)try{localStorage.setItem('mini.int4.c3e368b3','1')}catch{}
+   if(file.github){
+    try{localStorage.setItem('mini.int8.3f5dc577','1');localStorage.removeItem('mini.int4.c3e368b3')}catch{}
+    if(window.caches)caches.delete('budian-c3e368b351d8075393d377f07cf11de4dc61b482d422ca14ae652a777fcfc1c7').catch(()=>{})
+   }
    ready=true;state.textContent=(file.url?'':file.name+' · ')+'INT'+data.bits+' · 图文模型已就绪'
    if(!file.url)notice('本机模型已就绪');return
   }
@@ -348,7 +351,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)settings(false)})
 if(location.protocol.startsWith('http')){
  const dialog=document.createElement('dialog')
  dialog.id='firstRun'
- dialog.innerHTML='<h3>在此设备上运行 budian MINI</h3><p>首次使用需从 GitHub 下载约 137 MB 的 INT4 模型。浏览器会尽量缓存，消息和图片留在本机。</p><button id="download">下载并启用</button><button id="manual">导入本地文件</button>'
+ dialog.innerHTML='<h3>在此设备上运行 budian MINI</h3><p>首次使用需从 GitHub 下载约 235 MB 的 INT8 模型。浏览器会尽量缓存，消息和图片留在本机。</p><button id="download">下载并启用</button><button id="manual">导入本地文件</button>'
  document.body.append(dialog)
  const startDownload=()=>{
   dialog.close()
@@ -356,6 +359,6 @@ if(location.protocol.startsWith('http')){
  }
  $('#manual').onclick=()=>{dialog.close();$('#model').click()}
  $('#download').onclick=startDownload
- try{if(localStorage.getItem('mini.int4.c3e368b3'))startDownload()
+ try{if(localStorage.getItem('mini.int8.3f5dc577'))startDownload()
  else dialog.showModal()}catch{if(!modelFile)dialog.showModal()}
 }

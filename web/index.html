@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Budian AI Mini</title><link rel="icon" href="xiaolan/xiaolan.svg"><link rel="stylesheet" href="style.css?v=sys12"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Budian AI Mini</title><link rel="icon" href="xiaolan/xiaolan.svg"><link rel="stylesheet" href="style.css?v=q8r1"></head>
 <body>
 <aside>
 <header><button id="brand" title="返回首页"><picture><source media="(prefers-reduced-motion: reduce)" srcset="xiaolan/xiaolan.svg"><img src="xiaolan/xiaolan-animated.svg" alt=""></picture>Budian AI Mini</button><button data-icon="panel-left" title="收起侧栏" id="collapse"></button></header>
@@ -28,7 +28,7 @@
 <div class="bar"><button id="back">‹　返回聊天</button><button id="reset">恢复默认</button></div>
 <h1>设置</h1>
 <div class="group">
-<div class="identity"><img src="xiaolan/xiaolan.svg" alt=""><div><strong>budian MINI v3.2</strong><p id="state">请选择 sft-int4.bdm</p></div>
+<div class="identity"><img src="xiaolan/xiaolan.svg" alt=""><div><strong>budian MINI v3.2</strong><p id="state">请选择 sft-int8.bdm</p></div>
 <label id="import">更换<input type="file" id="model" accept=".bdm" hidden></label></div>
 <label>推理设备<select id="device"><option value="auto">自动测速</option><option value="gpu">GPU · WebGPU</option><option value="npu">NPU · WebNN</option><option value="cpu">CPU</option></select></label>
 <label>KV 缓存<select id="kv"><option value="int8">INT8 · 默认</option><option value="bf16">BF16 · 高精度</option></select></label>
@@ -45,4 +45,4 @@
 <dialog id="confirmDelete"><h3>删除这段对话？</h3><p>消息和图片将从本地永久删除。</p><button>取消</button><button id="remove">删除</button></dialog>
 <dialog id="viewer"><img alt="图片预览"></dialog>
 <output hidden></output>
-<script src="accelerate.js?v=sys12"></script><script src="tokens.js"></script><script src="engine.js?v=sys12"></script><script src="app.js?v=sys12"></script></body></html>
+<script src="accelerate.js?v=q8r1"></script><script src="tokens.js"></script><script src="engine.js?v=q8r1"></script><script src="app.js?v=q8r1"></script></body></html>

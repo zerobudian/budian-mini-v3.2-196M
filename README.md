@@ -1,6 +1,6 @@
 14²
 
-[在线试用](https://budian-mini-v32.pages.dev/) · 首次下载约 137 MB，推理在设备本地完成。
+[在线试用](https://budian-mini-v32.pages.dev/) · 首次下载约 235 MB，推理在设备本地完成。
 
 
 
@@ -10,7 +10,7 @@
 
 [模型设计](code/budian-mini-v3.2/) · [训练与复现](docs/) · [模型权重](weights/) · [SFT 数据](sft-data/) · [网页推理](web/)
 
-从 [Releases](https://github.com/zerobudian/budian-mini-v3.2-196M/releases) 下载三个模型文件和 sft-data.zip。将两个 BF16 .pt 放进 weights/，INT4 文件 sft-int4.bdm 放进 web/，在仓库根目录解压数据包，然后运行 `sha256sum -c SHA256SUMS`。
+浏览器从 GitHub 下载 [28 个 INT8 分片](https://github.com/zerobudian/budian-mini-v3.2-196M/tree/int8-v32)，合并后校验 SHA-256。完整发行包仍为草稿。
 
 简体中文 · [English](README.en.md)
 
@@ -54,7 +54,7 @@
 | O 投影 | Non-linear |
 | KV Cache | GQA |
 | 多模态 | Text + Image |
-| 推理精度 | BF16 / INT8 / INT4 |
+| 推理精度 | BF16 / INT8 |
 
 ## 看看它在想什么
 

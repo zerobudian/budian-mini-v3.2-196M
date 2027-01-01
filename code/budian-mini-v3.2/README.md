@@ -1,6 +1,6 @@
 14²
 
-> **发布状态（2027-01-01）**：v3.2 的预训练与 SFT 已完成。本发布包 `weights/pretrain-bf16.pt`、`weights/sft-best-bf16.pt` 与浏览器版 `web/sft-int4.bdm` 为对应检查点；SFT 入口为 `sft_fast.py`（训练所用的新 SFT 数据见发布包 `sft-data/`）。下文保留的是训练前的原始设计说明与 5090 实验记录。
+> **发布状态（2027-01-01）**：v3.2 的预训练与 SFT 已完成。本发布包 `weights/pretrain-bf16.pt`、`weights/sft-best-bf16.pt` 与浏览器版 `web/sft-int8.bdm` 为对应检查点；SFT 入口为 `sft_fast.py`（训练所用的新 SFT 数据见发布包 `sft-data/`）。下文保留的是训练前的原始设计说明与 5090 实验记录。
 
 # budian MINI v3.2
 
@@ -50,7 +50,7 @@
 | O 投影 | Non-linear |
 | KV Cache | GQA |
 | 多模态 | Text + Image |
-| 推理精度 | BF16 / INT8 / INT4 |
+| 推理精度 | BF16 / INT8 |
 
 ## 看看它在想什么
 

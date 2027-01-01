@@ -1,6 +1,6 @@
 14²
 
-[Try in your browser](https://budian-mini-v32.pages.dev/) · Initial download of about 137 MB. Inference runs locally.
+[Try in your browser](https://budian-mini-v32.pages.dev/) · Initial download of about 235 MB. Inference runs locally.
 
 
 
@@ -10,7 +10,7 @@
 
 [Model](code/budian-mini-v3.2/README.en.md) · [Training](docs/) · [Weights](weights/) · [SFT data](sft-data/) · [Web](web/)
 
-Download the three model files and sft-data.zip from [Releases](https://github.com/zerobudian/budian-mini-v3.2-196M/releases). Extract the ZIP at the repository root. Run `sha256sum -c SHA256SUMS` after placing the files.
+The browser fetches 28 verified [INT8 shards](https://github.com/zerobudian/budian-mini-v3.2-196M/tree/int8-v32). The release is still a draft.
 
 [简体中文](README.md) · English
 
@@ -52,7 +52,7 @@ The 196M design is awaiting training. We’ve finalized the tokenizer and tested
 | Output projection | Nonlinear |
 | KV cache | Grouped-query attention (GQA) |
 | Inputs | Text and images |
-| Inference precision | BF16 / INT8 / INT4 |
+| Inference precision | BF16 / INT8 |
 
 ## What happens inside the loop?
 
