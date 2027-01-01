@@ -23,11 +23,35 @@ function encode(s){
 }
 function decode(ids){return dec.decode(Uint8Array.from(ids.filter(i=>i>=64).map(i=>V[i]).join(''),c=>rev[c])).replace(/�$/,'')}
 let W={},simd,multiply,backend
+let weightBits=8
 function load(buf){
  let v=new DataView(buf)
- if(v.getUint32(0)!==0x424d3332)throw Error('需要 v3.2 的 mini.bdm')
+ const magic=v.getUint32(0,true)
+ weightBits=magic===0x344d3332?4:8
+ if(weightBits!==4&&magic!==0x424d3332&&magic!==0x32334d42)throw Error('需要 v3.2 的 sft-int4.bdm')
  const [size,dict]=JSON.parse(dec.decode(new Uint8Array(buf,8,v.getUint32(4,true))))
  if(size!==buf.byteLength)throw Error('模型文件不完整')
+ if(weightBits===4){
+  const expanded=new ArrayBuffer(234751500)
+  let pos=65536
+  for(const entry of Object.values(dict)){
+   const [off,shape,q]=entry,n=shape.reduce((a,b)=>a*b,1)
+   const bytes=q?4*shape[0]:4*n
+   new Uint8Array(expanded,pos,bytes).set(new Uint8Array(buf,off,bytes))
+   entry[0]=pos
+   pos+=bytes
+   if(q){
+    const packed=new Uint8Array(buf,off+bytes,n/2),dst=new Int8Array(expanded,pos,n)
+    for(let i=0;i<packed.length;i++){
+     dst[2*i]=(packed[i]<<28)>>28
+     dst[2*i+1]=(packed[i]<<24)>>28
+    }
+    pos+=n
+   }
+  }
+  if(pos!==expanded.byteLength)throw Error('INT4 模型规格不匹配')
+  buf=expanded
+ }
  try{
   simd=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob("AGFzbQEAAAABBwFgA39/fwADAgEABQQBAJAcBwwCA21lbQIAAm12AAAKhAEBgQECAn8Be0GAwAAhBANAQQAhA/0MAAAAAAAAAAAAAAAAAAAAACEFA0AgBSAA/QEDACAD/QAEAP26Af2uASEFIABBCGohACADQRBqIQMgAyABSQ0ACyAEIAX9GwAgBf0bAWogBf0bAiAF/RsDamo2AgAgBEEEaiEEIAJBAWsiAg0ACws="),c=>c.charCodeAt(0)))).exports
   new Uint8Array(simd.mem.buffer,196608,buf.byteLength).set(new Uint8Array(buf))
@@ -224,13 +248,13 @@ onmessage=async({data:d})=>{
   if(d.file){
    saved=null
    let f=d.file
-   if(f.url){let res=await fetch(f.url);if(!res.ok)throw Error('请在设置中选择 mini.bdm');f=res}
+   if(f.url){let res=await fetch(f.url);if(!res.ok)throw Error('请在设置中选择 sft-int4.bdm');f=res}
    load(await f.arrayBuffer())
    multiply=await accelerate(d.mode||'auto',W,linear,(label,why)=>{
     backend=label==='CPU'&&simd?'CPU · WASM SIMD':label
     postMessage({backend,why})
    })
-   postMessage({bits:8});return
+   postMessage({bits:weightBits});return
   }
   let o=d.opt,msg=d.messages,last=msg.at(-1),loops=Math.min(o.loops,{'低':1,'自动':2,'高':3}[last.level]||2)
   kvMode=o.kv==='bf16'?'bf16':'int8'

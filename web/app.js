@@ -186,7 +186,7 @@ $('#level').onclick=()=>popup($('#level'),['自动','低','高'].map(v=>['思考
 $('#send').onclick=()=>{
  if(busy)return stopGeneration()
 
- if(!ready){notice($('#state').textContent==='正在加载模型…'?'模型加载中，请稍后发送':'请在侧栏的设置中导入 mini.bdm');return}
+ if(!ready){notice($('#state').textContent==='正在加载模型…'?'模型加载中，请稍后发送':'请在侧栏的设置中导入 sft-int4.bdm');return}
  const text=box.value.trim()
  if(pending||(!text&&!images.length))return
  if(!current){
@@ -342,4 +342,4 @@ $('#model').onchange=e=>{
 
 settings(false)
 window.addEventListener('pageshow',e=>{if(e.persisted)settings(false)})
-if(location.protocol.startsWith('http'))mount({url:new URL('mini.bdm',location.href).href,name:'budian MINI v3.2'})
+if(location.protocol.startsWith('http'))mount({url:new URL('sft-int4.bdm',location.href).href,name:'budian MINI v3.2'})

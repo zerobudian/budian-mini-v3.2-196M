@@ -28,11 +28,11 @@
 <div class="bar"><button id="back">‹　返回聊天</button><button id="reset">恢复默认</button></div>
 <h1>设置</h1>
 <div class="group">
-<div class="identity"><img src="xiaolan/xiaolan.svg" alt=""><div><strong>budian MINI v3.2</strong><p id="state">请选择 mini.bdm</p></div>
+<div class="identity"><img src="xiaolan/xiaolan.svg" alt=""><div><strong>budian MINI v3.2</strong><p id="state">请选择 sft-int4.bdm</p></div>
 <label id="import">更换<input type="file" id="model" accept=".bdm" hidden></label></div>
 <label>推理设备<select id="device"><option value="auto">自动测速</option><option value="gpu">GPU · WebGPU</option><option value="npu">NPU · WebNN</option><option value="cpu">CPU</option></select></label>
 <label>KV 缓存<select id="kv"><option value="int8">INT8 · 默认</option><option value="bf16">BF16 · 高精度</option></select></label>
-<p>模型权重保持 INT8。切换缓存精度后，下次发送会重新计算上下文。</p>
+<p>缓存精度独立于权重精度。切换缓存精度后，下次发送会重新计算上下文。</p>
 <p id="actual">加载后检测设备</p>
 </div>
 <h3>辅助显示</h3><div class="group"><label>中文任务探针<input type="checkbox" id="probe" checked></label>
