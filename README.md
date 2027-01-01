@@ -1,5 +1,7 @@
 14²
 
+[在线试用](https://budian-mini-v32.pages.dev/) · 首次下载约 137 MB，推理在设备本地完成。
+
 
 
 # budian MINI v3.2

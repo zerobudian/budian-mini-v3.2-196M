@@ -165,3 +165,4 @@ article h3{font-size:13px;font-weight:500;color:#696f79;margin:22px 0 8px 5px}
 #probe:checked{background:#29785e}
 #probe:before{display:block;content:'';width:19px;height:19px;background:white;border-radius:50%}
 #probe:checked:before{transform:translateX(17px)}
+#firstRun{border:0;border-radius:24px;padding:24px;width:min(88vw,380px);box-sizing:border-box;color:CanvasText;background:Canvas}#firstRun::backdrop{background:#0005}#firstRun h3{margin:0}#firstRun p{line-height:1.65;font-size:15px;opacity:.75}#firstRun button{width:100%;padding:12px;border-radius:24px;justify-content:center}#firstRun #download{background:CanvasText;color:Canvas}

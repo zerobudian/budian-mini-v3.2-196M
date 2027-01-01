@@ -6,6 +6,6 @@
 
 两个 PyTorch state_dict 由原始 FP32 检查点转换为 BF16。推理程序加载时请保留相应精度。
 
-sft-int4.bdm 从原始 SFT FP32 权重直接进行逐行对称量化，使用低半字节优先的有符号 INT4，缩放系数为 FP32。探针及小型非量化参数保留 FP32。网页加载时展开为 INT8 供现有算子使用。体积收益主要在下载和存储。尚未评估量化后的质量变化。
+sft-int4.bdm 从原始 SFT FP32 权重直接进行逐行对称量化，使用低半字节优先的有符号 INT4，缩放系数为 FP32。探针及小型非量化参数保留 FP32。网页保留压缩 INT4 矩阵，CPU SIMD 和 WebGPU 在点积中按需解码。激活使用更高精度。尚未评估量化后的质量变化。
 
 如持有原始归档，在仓库根目录放好 weights/pretrain.pt、weights/sft-best.pt 与 web/mini.bdm 后执行 `python tools/release_weights.py` 可重新导出。脚本从原始网页文件读取探针。

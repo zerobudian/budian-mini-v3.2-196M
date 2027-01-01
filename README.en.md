@@ -1,5 +1,7 @@
 14²
 
+[Try in your browser](https://budian-mini-v32.pages.dev/) · Initial download of about 137 MB. Inference runs locally.
+
 
 
 # budian MINI v3.2

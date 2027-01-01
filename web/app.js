@@ -300,18 +300,20 @@ function mount(file){
  }
  w.onmessage=({data})=>{
   if(w!==worker)return
+  if(data.progress){state.textContent=data.progress;notice(data.progress);return}
   if(data.backend&&!data.done){
    actual.textContent='当前使用 '+data.backend+(data.why?' · '+data.why:'')
    if(data.why&&(busy||device.value!=='auto'))notice('已使用 CPU，详情见设置')
    return
   }
   if(data.bits){
+   if(file.github)try{localStorage.setItem('mini.int4.c3e368b3','1')}catch{}
    ready=true;state.textContent=(file.url?'':file.name+' · ')+'INT'+data.bits+' · 图文模型已就绪'
    if(!file.url)notice('本机模型已就绪');return
   }
   if(data.error){
    if(busy)finishGeneration(data.error)
-   else{state.textContent=data.error;actual.textContent='设备未启用'}
+   else{notice(data.error);state.textContent=data.error;actual.textContent='设备未启用'}
    return
   }
   if(!busy)return
@@ -342,4 +344,18 @@ $('#model').onchange=e=>{
 
 settings(false)
 window.addEventListener('pageshow',e=>{if(e.persisted)settings(false)})
-if(location.protocol.startsWith('http'))mount({url:new URL('sft-int4.bdm',location.href).href,name:'budian MINI v3.2'})
+
+if(location.protocol.startsWith('http')){
+ const dialog=document.createElement('dialog')
+ dialog.id='firstRun'
+ dialog.innerHTML='<h3>在此设备上运行 budian MINI</h3><p>首次使用需从 GitHub 下载约 137 MB 的 INT4 模型。浏览器会尽量缓存，消息和图片留在本机。</p><button id="download">下载并启用</button><button id="manual">导入本地文件</button>'
+ document.body.append(dialog)
+ const startDownload=()=>{
+  dialog.close()
+  mount({github:true,name:'budian MINI'})
+ }
+ $('#manual').onclick=()=>{dialog.close();$('#model').click()}
+ $('#download').onclick=startDownload
+ try{if(localStorage.getItem('mini.int4.c3e368b3'))startDownload()
+ else dialog.showModal()}catch{if(!modelFile)dialog.showModal()}
+}
