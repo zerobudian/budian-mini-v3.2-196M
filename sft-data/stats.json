@@ -1,0 +1,108 @@
+{
+  "total": 50000,
+  "before_dedupe": 51866,
+  "dedupe_threshold": 0.7,
+  "dropped": 1285,
+  "dropped_by_category": {
+    "ordinary": 47,
+    "identity": 5,
+    "refusal": 2,
+    "sensitive": 5,
+    "agent_linux": 1,
+    "general_open": 597,
+    "vision_sft": 2,
+    "xlang_advice": 41,
+    "xlang_knowledge": 392,
+    "xlang_greeting": 23,
+    "xlang_safety": 17,
+    "xlang_writing": 57,
+    "xlang_life": 16,
+    "xlang_study": 44,
+    "xlang_identity": 1,
+    "xlang_misc": 33,
+    "xlang_tech": 2
+  },
+  "pieces": {
+    "text_gen.jsonl": 1390,
+    "xlang.jsonl": 39990,
+    "open_sft.jsonl": 4822,
+    "vision_sft.jsonl": 3798
+  },
+  "categories": {
+    "ordinary": 706,
+    "identity": 66,
+    "refusal": 45,
+    "sensitive": 69,
+    "agent_linux": 400,
+    "agent_search": 104,
+    "xlang_tech": 3271,
+    "xlang_misc": 6391,
+    "xlang_greeting": 4735,
+    "xlang_knowledge": 5442,
+    "xlang_safety": 2142,
+    "xlang_life": 5042,
+    "xlang_identity": 1098,
+    "xlang_writing": 3570,
+    "xlang_advice": 3620,
+    "xlang_study": 4679,
+    "general_open": 4822,
+    "vision_sft": 3748,
+    "vqa": 50
+  },
+  "splits": {
+    "train": 47313,
+    "val": 2687
+  },
+  "langs": {
+    "zh": 30278,
+    "en": 17558,
+    "mixed": 2120,
+    "ja": 10,
+    "ko": 3,
+    "es": 4,
+    "fr": 4,
+    "de": 3,
+    "ru": 4,
+    "ar": 1,
+    "vi": 2,
+    "id": 2,
+    "tr": 2,
+    "pt": 1,
+    "it": 2,
+    "hi": 2,
+    "sw": 1,
+    "pl": 1,
+    "th": 2
+  },
+  "xlang_turns": {
+    "1": 35329,
+    "2": 3125,
+    "3": 1169,
+    "4": 367
+  },
+  "xlang_langs": {
+    "zh": 22236,
+    "mixed": 2051,
+    "en": 15703
+  },
+  "xlang_bad": {},
+  "xlang_raw": 40616,
+  "trimmed": {
+    "target_total": 50000,
+    "pre_trim_total": 50581,
+    "excess_before_trim": 581,
+    "trimmed_open": 581,
+    "trimmed_by_source": {
+      "HuggingFaceTB/smoltalk": 205,
+      "llamafactory/alpaca_gpt4_zh": 376
+    },
+    "trimmed_by_split": {
+      "train": 552,
+      "val": 29
+    },
+    "final_total": 50000,
+    "remaining_over_target": 0,
+    "policy": "trim open_sft (general_open) proportionally by source x split; keep text_gen/xlang/vision intact",
+    "seed": "20270101"
+  }
+}

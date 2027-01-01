@@ -1,0 +1,13 @@
+{
+  "embedding": 31457280,
+  "knowledge": 111504384,
+  "reasoning": 24778752,
+  "decoder": 18584064,
+  "vision": 10438208,
+  "router_steps_final_norm": 59265,
+  "total": 196821953,
+  "depth": [
+    25,
+    69
+  ]
+}

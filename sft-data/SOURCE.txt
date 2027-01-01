@@ -1,0 +1,46 @@
+budian-sft-data — 2027-01-01 最终版 — 来源与许可证
+================================================================
+
+1) 自产文本（text_gen.jsonl，1390 条）
+   来源：budianai 团队自建种子，用教师模型生成的合成 SFT 数据（budian-mini 项目）。
+   许可证：ApacheNC-1.0（自产数据）；按项目方声明使用。
+   类别：ordinary 706、agent_linux 400、agent_search 104、sensitive 69、identity 66、refusal 45
+
+2) 跨语言短样本（xlang.jsonl，39990 条）
+   来源：budianai 团队自产，教师模型生成（英文 CoT + 同语种短回答），种子自建。
+   许可证：ApacheNC-1.0（自产数据）。
+   说明：2027-01-01 最终生产批次（英文 CoT + 同语种短回答；原始 40616 条，0.7 去重后 39990 条）。
+
+3) 开源通用 SFT（open_sft.jsonl，4822 条）
+   a) llamafactory/alpaca_gpt4_zh — 3124 条（中文）
+      https://huggingface.co/datasets/llamafactory/alpaca_gpt4_zh
+      许可证：Apache License 2.0。转换：instruction/input 合并为 user，output 为 assistant，
+      统一 system 提示，过滤超长/身份冲突/明显拒绝，固定种子抽样。
+   b) HuggingFaceTB/smoltalk — 1698 条（英文）
+      https://huggingface.co/datasets/HuggingFaceTB/smoltalk
+      许可证：Apache License 2.0。转换：去掉源 system，保留 user/assistant 轮，
+      统一 system 提示，过滤超长/身份冲突/明显拒绝，固定种子抽样。
+   转换脚本：convert_open.py；中间文件：open_src/。
+
+4) 视觉 SFT（vision_sft.jsonl 中 category=vision_sft，3748 条）
+   来源：ModelScope 数据集 thunder123123/vlm-sft-data
+   https://www.modelscope.cn/datasets/thunder123123/vlm-sft-data
+   上传者标注许可证：Apache License 2.0（上传者未说明上游素材出处，上游授权未核实，
+   使用前请自行确认）。
+   使用文件：data/sft_vlm_data.jsonl（158,710 行）+ data/sft_images.zip（160x160 JPEG）。
+   转换：仅文本原样抽取、将 <image> 标记移到首条 user 开头、图存 images/vlm_<源行号>.jpg；
+   未生成或改写问答；3,750 条按源行固定种子分层抽样。
+
+5) COCO VQA（vision_sft.jsonl 中 category=vqa，50 条）
+   图片：COCO train2017，经 Ultralytics COCO128 镜像获取，保留原始 COCO 文件名。
+   https://docs.ultralytics.com/datasets/detect/coco128/
+   图片条款：https://cocodataset.org/#termsofuse
+   问答：budianai 新撰写的图文问答（AI 编写）。
+
+统一起见：所有行的 system 均替换为 project 的 system_prompt.md 原文（603 字符，含末尾换行）。
+
+
+6) 微对话补丁包（micro.jsonl，1717 条）
+   来源：budianai 团队自产，教师模型生成（96 个标准短句 × 12 条不同风格回应；英文 CoT + 同语种短回答）。
+   许可证：ApacheNC-1.0（自产数据）。
+   说明：独立补充包，未并入 sft.jsonl，也未用于本次发布的 SFT 检查点训练。

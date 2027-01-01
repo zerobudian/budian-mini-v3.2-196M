@@ -1,0 +1,20 @@
+NOTICE — budian-sft-data 2027-01-01 最终版
+==========================================================
+
+本数据包包含来自多个来源的 SFT 数据，按来源分别适用不同许可：
+
+- 自产数据（text_gen / xlang）：ApacheNC-1.0。
+- llamafactory/alpaca_gpt4_zh：Apache License 2.0。
+- HuggingFaceTB/smoltalk：Apache License 2.0。
+- thunder123123/vlm-sft-data（视觉 SFT 3,750 条）：上传者标注 Apache License 2.0，
+  但上游素材来源与授权未经独立核实；如用于再分发请自行确认。
+- COCO 图片（50 条 VQA）：适用 COCO Terms of Use，
+  https://cocodataset.org/#termsofuse
+
+Apache-2.0 要求的版权与许可声明以其原始数据集页面为准；本包对开源数据只做了
+格式转换、过滤与抽样，未另行声明其版权归属。自带 system 提示为 budianai 项目文本。
+
+本数据包按“原样”提供，不附带任何明示或默示担保。
+
+`micro.jsonl` 为自产数据，适用 ApacheNC-1.0。`tools/` 内脚本按 ApacheNC-1.0 提供，只用于说明生产口径。
+包内 `tools/README.md` 中的上游链接与许可说明同样适用。

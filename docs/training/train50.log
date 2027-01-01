@@ -1,0 +1,81 @@
+SFT [('train', 47313, 36139), ('val', 2687, 17147)]
+DATA train_pieces=47553 valid_pieces=2697 train_tokens=33393162 val_tokens=1872910 load_s=62
+initial sft val 3.387583
+SFT e1 j=1/1519 samples=32/47553 tokens=24576 loss=3.6584 gn=3.89 lr=5.26e-09 elapsed=2s tok/s=13672
+SFT e1 j=50/1519 samples=1491/47553 tokens=24576 loss=3.3865 gn=6.61 lr=7.59e-06 elapsed=24s tok/s=46235
+SFT e1 j=100/1519 samples=3117/47553 tokens=24320 loss=3.6063 gn=2.98 lr=9.98e-06 elapsed=47s tok/s=46422
+SFT e1 j=150/1519 samples=4676/47553 tokens=24320 loss=3.5512 gn=3.29 lr=9.95e-06 elapsed=69s tok/s=47389
+SFT e1 j=200/1519 samples=6142/47553 tokens=22400 loss=2.9522 gn=2.60 lr=9.91e-06 elapsed=93s tok/s=47276
+SFT e1 j=250/1519 samples=7818/47553 tokens=24320 loss=3.3957 gn=3.28 lr=9.85e-06 elapsed=114s tok/s=48144
+SFT e1 j=300/1519 samples=9203/47553 tokens=17408 loss=2.8148 gn=2.69 lr=9.79e-06 elapsed=137s tok/s=48113
+SFT e1 j=350/1519 samples=10734/47553 tokens=24576 loss=2.5584 gn=4.46 lr=9.72e-06 elapsed=158s tok/s=48456
+SFT e1 j=400/1519 samples=12323/47553 tokens=24320 loss=3.3953 gn=2.56 lr=9.63e-06 elapsed=181s tok/s=48574
+SFT e1 j=450/1519 samples=14101/47553 tokens=24192 loss=3.5475 gn=3.23 lr=9.52e-06 elapsed=201s tok/s=49137
+Fri Jan  1 19:18:47 2027 checkpoint sftfast 15831
+checkpoint epoch=0 done=15831 best=3.387583
+SFT e1 j=500/1519 samples=15866/47553 tokens=24576 loss=3.3820 gn=2.83 lr=9.40e-06 elapsed=226s tok/s=48544
+SFT e1 j=550/1519 samples=17303/47553 tokens=24576 loss=3.3709 gn=2.69 lr=9.29e-06 elapsed=248s tok/s=48614
+SFT e1 j=600/1519 samples=18743/47553 tokens=24320 loss=3.2073 gn=3.21 lr=9.17e-06 elapsed=271s tok/s=48628
+SFT e1 j=650/1519 samples=20462/47553 tokens=24320 loss=3.3514 gn=3.00 lr=9.01e-06 elapsed=292s tok/s=48944
+SFT e1 j=700/1519 samples=22051/47553 tokens=24576 loss=3.1288 gn=3.24 lr=8.86e-06 elapsed=313s tok/s=49239
+SFT e1 j=750/1519 samples=23584/47553 tokens=24576 loss=3.0016 gn=3.42 lr=8.71e-06 elapsed=335s tok/s=49190
+SFT e1 j=800/1519 samples=25288/47553 tokens=24576 loss=2.6821 gn=3.77 lr=8.52e-06 elapsed=357s tok/s=49175
+SFT e1 j=850/1519 samples=26931/47553 tokens=24576 loss=3.3672 gn=4.34 lr=8.33e-06 elapsed=378s tok/s=49380
+SFT e1 j=900/1519 samples=28397/47553 tokens=24320 loss=3.0258 gn=2.64 lr=8.17e-06 elapsed=400s tok/s=49499
+SFT e1 j=950/1519 samples=29940/47553 tokens=24320 loss=3.1794 gn=2.50 lr=7.98e-06 elapsed=422s tok/s=49501
+SFT e1 j=1000/1519 samples=31381/47553 tokens=24192 loss=2.9161 gn=2.46 lr=7.79e-06 elapsed=444s tok/s=49517
+SFT e1 j=1050/1519 samples=32997/47553 tokens=24576 loss=2.1371 gn=4.15 lr=7.59e-06 elapsed=465s tok/s=49662
+SFT e1 j=1100/1519 samples=34332/47553 tokens=21504 loss=2.6083 gn=2.36 lr=7.40e-06 elapsed=487s tok/s=49632
+SFT e1 j=1150/1519 samples=36017/47553 tokens=24576 loss=2.8464 gn=3.01 lr=7.18e-06 elapsed=509s tok/s=49694
+Fri Jan  1 19:23:49 2027 checkpoint sftfast 37186
+checkpoint epoch=0 done=37186 best=3.387583
+SFT e1 j=1200/1519 samples=37600/47553 tokens=24576 loss=2.9955 gn=2.96 lr=6.96e-06 elapsed=533s tok/s=49525
+SFT e1 j=1250/1519 samples=39095/47553 tokens=24576 loss=2.8815 gn=3.01 lr=6.75e-06 elapsed=554s tok/s=49635
+SFT e1 j=1300/1519 samples=40689/47553 tokens=24320 loss=3.0726 gn=2.58 lr=6.52e-06 elapsed=576s tok/s=49622
+SFT e1 j=1350/1519 samples=42272/47553 tokens=24576 loss=2.8304 gn=2.89 lr=6.29e-06 elapsed=598s tok/s=49697
+SFT e1 j=1400/1519 samples=43772/47553 tokens=21888 loss=2.7879 gn=2.30 lr=6.06e-06 elapsed=619s tok/s=49735
+SFT e1 j=1450/1519 samples=45477/47553 tokens=23936 loss=3.1725 gn=2.22 lr=5.81e-06 elapsed=640s tok/s=49842
+SFT e1 j=1500/1519 samples=46899/47553 tokens=24320 loss=2.8746 gn=3.40 lr=5.60e-06 elapsed=661s tok/s=49880
+sft val epoch 1 2.876794 (680s) best=3.387583
+wrote sft50k-best.pt val=2.876794
+Fri Jan  1 19:26:24 2027 checkpoint sftfast 47553
+SFT e2 j=1/1519 samples=48/47553 tokens=24576 loss=2.7922 gn=3.49 lr=5.50e-06 elapsed=0s tok/s=55454
+SFT e2 j=50/1519 samples=1525/47553 tokens=24320 loss=2.8882 gn=2.54 lr=5.28e-06 elapsed=22s tok/s=50843
+SFT e2 j=100/1519 samples=3029/47553 tokens=24576 loss=2.1994 gn=3.75 lr=5.06e-06 elapsed=44s tok/s=50683
+SFT e2 j=150/1519 samples=4670/47553 tokens=24320 loss=2.8394 gn=3.21 lr=4.81e-06 elapsed=65s tok/s=51019
+SFT e2 j=200/1519 samples=6222/47553 tokens=24320 loss=2.8530 gn=3.19 lr=4.59e-06 elapsed=87s tok/s=50750
+SFT e2 j=250/1519 samples=7855/47553 tokens=23936 loss=2.9552 gn=2.02 lr=4.35e-06 elapsed=108s tok/s=51113
+SFT e2 j=300/1519 samples=9401/47553 tokens=24576 loss=2.8452 gn=2.61 lr=4.13e-06 elapsed=129s tok/s=51133
+SFT e2 j=350/1519 samples=10844/47553 tokens=24576 loss=1.8864 gn=4.00 lr=3.93e-06 elapsed=151s tok/s=50928
+SFT e2 j=400/1519 samples=12382/47553 tokens=24320 loss=2.9031 gn=2.82 lr=3.72e-06 elapsed=172s tok/s=51016
+SFT e2 j=450/1519 samples=13915/47553 tokens=17408 loss=2.5392 gn=2.69 lr=3.50e-06 elapsed=194s tok/s=50905
+SFT e2 j=500/1519 samples=15497/47553 tokens=24320 loss=2.7942 gn=3.00 lr=3.30e-06 elapsed=215s tok/s=51002
+SFT e2 j=550/1519 samples=17112/47553 tokens=22528 loss=3.2944 gn=2.07 lr=3.09e-06 elapsed=237s tok/s=50904
+SFT e2 j=600/1519 samples=18578/47553 tokens=24320 loss=2.8466 gn=2.76 lr=2.91e-06 elapsed=260s tok/s=50765
+SFT e2 j=650/1519 samples=20032/47553 tokens=24320 loss=2.8911 gn=2.97 lr=2.74e-06 elapsed=281s tok/s=50859
+Fri Jan  1 19:31:26 2027 checkpoint sftfast 69114
+checkpoint epoch=1 done=21561 best=2.876794
+SFT e2 j=700/1519 samples=21701/47553 tokens=24320 loss=2.7640 gn=3.14 lr=2.55e-06 elapsed=304s tok/s=50604
+SFT e2 j=750/1519 samples=23274/47553 tokens=24576 loss=2.8091 gn=3.13 lr=2.38e-06 elapsed=327s tok/s=50450
+SFT e2 j=800/1519 samples=25119/47553 tokens=24576 loss=2.8899 gn=2.97 lr=2.18e-06 elapsed=347s tok/s=50652
+SFT e2 j=850/1519 samples=26602/47553 tokens=24576 loss=3.1534 gn=3.23 lr=2.04e-06 elapsed=369s tok/s=50552
+SFT e2 j=900/1519 samples=28191/47553 tokens=24576 loss=2.6695 gn=2.54 lr=1.89e-06 elapsed=390s tok/s=50669
+SFT e2 j=950/1519 samples=29778/47553 tokens=24576 loss=2.7182 gn=3.40 lr=1.76e-06 elapsed=412s tok/s=50748
+SFT e2 j=1000/1519 samples=31447/47553 tokens=24576 loss=2.6239 gn=2.12 lr=1.62e-06 elapsed=434s tok/s=50659
+SFT e2 j=1050/1519 samples=33173/47553 tokens=24320 loss=2.9752 gn=3.04 lr=1.50e-06 elapsed=455s tok/s=50739
+SFT e2 j=1100/1519 samples=34465/47553 tokens=23040 loss=3.0257 gn=2.16 lr=1.41e-06 elapsed=478s tok/s=50575
+SFT e2 j=1150/1519 samples=35987/47553 tokens=24576 loss=2.8629 gn=2.56 lr=1.33e-06 elapsed=499s tok/s=50646
+SFT e2 j=1200/1519 samples=37473/47553 tokens=24576 loss=2.9527 gn=2.68 lr=1.25e-06 elapsed=522s tok/s=50528
+SFT e2 j=1250/1519 samples=39092/47553 tokens=23552 loss=3.1190 gn=2.06 lr=1.17e-06 elapsed=544s tok/s=50537
+SFT e2 j=1300/1519 samples=40636/47553 tokens=22016 loss=2.6578 gn=3.76 lr=1.12e-06 elapsed=565s tok/s=50603
+SFT e2 j=1350/1519 samples=42080/47553 tokens=24320 loss=2.8376 gn=2.89 lr=1.07e-06 elapsed=586s tok/s=50646
+Fri Jan  1 19:36:30 2027 checkpoint sftfast 90884
+checkpoint epoch=1 done=43331 best=2.876794
+SFT e2 j=1400/1519 samples=43640/47553 tokens=24576 loss=2.9261 gn=2.77 lr=1.04e-06 elapsed=611s tok/s=50390
+SFT e2 j=1450/1519 samples=45357/47553 tokens=24192 loss=2.9610 gn=2.50 lr=1.01e-06 elapsed=632s tok/s=50488
+SFT e2 j=1500/1519 samples=46879/47553 tokens=24576 loss=3.0217 gn=2.77 lr=1.00e-06 elapsed=652s tok/s=50559
+sft val epoch 2 2.820343 (670s) best=2.876794
+wrote sft50k-best.pt val=2.820343
+Fri Jan  1 19:37:37 2027 checkpoint sftfast 95106
+Fri Jan  1 19:37:40 2027 checkpoint done 95106
+DONE epochs=2 best_val=2.820343 total_s=1436

@@ -1,0 +1,6 @@
+weights/*.pt
+web/*.bdm
+sft-data/images/
+sft-data/*.jsonl
+__pycache__/
+.env

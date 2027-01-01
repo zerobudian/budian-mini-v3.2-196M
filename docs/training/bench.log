@@ -1,0 +1,10 @@
+SFT [('train', 47313, 36139), ('val', 2687, 17147)]
+DATA train_pieces=47553 valid_pieces=2697 train_tokens=33393162 val_tokens=1872910 load_s=62
+BENCH budget=4096 recompute=False steps=8 real_tok=25949 pad_tok=29440 tok/s(real)=2607 tok/s(pad)=2958 max_alloc=5.6GiB max_res=5.9GiB loss=3.747
+BENCH budget=4096 recompute=True steps=8 real_tok=25949 pad_tok=29440 tok/s(real)=19041 tok/s(pad)=21602 max_alloc=3.1GiB max_res=3.6GiB loss=3.446
+BENCH budget=8192 recompute=False steps=8 real_tok=59500 pad_tok=64512 tok/s(real)=42892 tok/s(pad)=46505 max_alloc=9.4GiB max_res=10.9GiB loss=2.699
+BENCH budget=8192 recompute=True steps=8 real_tok=59500 pad_tok=64512 tok/s(real)=44867 tok/s(pad)=48646 max_alloc=3.7GiB max_res=5.2GiB loss=2.616
+BENCH budget=12288 recompute=False steps=8 real_tok=69379 pad_tok=73088 tok/s(real)=30836 tok/s(pad)=32485 max_alloc=11.5GiB max_res=13.0GiB loss=3.717
+BENCH budget=12288 recompute=True steps=8 real_tok=69379 pad_tok=73088 tok/s(real)=47250 tok/s(pad)=49776 max_alloc=4.0GiB max_res=4.4GiB loss=3.565
+BENCH budget=16384 recompute=False steps=8 real_tok=83485 pad_tok=91904 tok/s(real)=48680 tok/s(pad)=53589 max_alloc=13.4GiB max_res=16.7GiB loss=3.859
+BENCH budget=16384 recompute=True steps=8 real_tok=83485 pad_tok=91904 tok/s(real)=48348 tok/s(pad)=53224 max_alloc=4.2GiB max_res=4.8GiB loss=3.759

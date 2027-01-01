@@ -1,0 +1,25 @@
+{
+  "rows_train": 47313,
+  "rows_val": 2687,
+  "pieces_train": 47553,
+  "pieces_val": 2697,
+  "tokens_train": 33393162,
+  "tokens_val": 1872910,
+  "budget": 24576,
+  "bmax": 64,
+  "lr": 1e-05,
+  "epochs": [
+    {
+      "epoch": 1,
+      "val": 2.8767938561471733,
+      "seconds": 679.7838666439056
+    },
+    {
+      "epoch": 2,
+      "val": 2.820342993578358,
+      "seconds": 670.0071771144867
+    }
+  ],
+  "initial_val": 3.3875829568654887,
+  "best_val": 2.820342993578358
+}

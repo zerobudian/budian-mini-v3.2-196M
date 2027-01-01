@@ -1,0 +1,6 @@
+SFT [('train', 47313, 36139), ('val', 2687, 17147)]
+DATA train_pieces=47553 valid_pieces=2697 train_tokens=33393162 val_tokens=1872910 load_s=63
+BENCH budget=16384 recompute=False steps=14 real_tok=197396 pad_tok=217472 tok/s(real)=35959 tok/s(pad)=39616 max_alloc=14.7GiB max_res=17.3GiB loss=4.014
+BENCH budget=16384 recompute=True steps=14 real_tok=197396 pad_tok=217472 tok/s(real)=53636 tok/s(pad)=59091 max_alloc=4.2GiB max_res=5.3GiB loss=3.848
+BENCH budget=24576 recompute=True steps=14 real_tok=304455 pad_tok=335104 tok/s(real)=54085 tok/s(pad)=59529 max_alloc=5.0GiB max_res=6.2GiB loss=3.771
+BENCH budget=32768 recompute=True steps=14 real_tok=422612 pad_tok=454528 tok/s(real)=49856 tok/s(pad)=53621 max_alloc=6.5GiB max_res=12.4GiB loss=3.754
